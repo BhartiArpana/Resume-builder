@@ -2,13 +2,14 @@ import { generateToken } from "@/lib/jwt";
 import { connectDb } from "@/lib/mongodb";
 import userModel from "@/models/user.model";
 import { ApiResponse } from "@/types/api.types";
+import { LoginBody } from "@/types/user.types";
 import { NextRequest, NextResponse } from "next/server";
 
 export async function post(req:NextRequest){
     try{
          await connectDb()
-         let LoginBody = await req.json()
-         const {email,password} = LoginBody
+         let body:LoginBody = await req.json()
+         const {email,password} = body
          if(!email || !password){
             return NextResponse.json<ApiResponse>({
                 success:false,
