@@ -10,7 +10,7 @@ export async function POST(req: NextRequest) {
 
     const body: GenerateWorkExperienceDescriptionBody = await req.json();
     const { jobRole, experienceLevel, techStack, responsibilities } = body;
-    if (!jobRole || !techStack || !responsibilities) {
+    if (!jobRole || !techStack || !responsibilities || experienceLevel) {
       return NextResponse.json<ApiResponse>(
         {
           success: false,

@@ -22,3 +22,11 @@ export interface GenerateWorkExperienceDescriptionBody {
   techStack: string[];
   responsibilities: string;
 }
+
+export interface GenerateContentBody{
+    content:string
+}
+
+export interface GenerateAtsScoreBody{
+    resumeText:string
+}

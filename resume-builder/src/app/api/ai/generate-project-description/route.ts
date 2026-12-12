@@ -1,10 +1,6 @@
 import { generateAiContent } from "@/lib/gemini";
 import { connectDb } from "@/lib/mongodb";
-import {
-  GenerateProjectDescriptionBody,
-  GenerateSkillsBody,
-  GenerateSummaryBody,
-} from "@/types/ai-types";
+import { GenerateProjectDescriptionBody,} from "@/types/ai-types";
 import { ApiResponse } from "@/types/api.types";
 import { NextRequest, NextResponse } from "next/server";
 
