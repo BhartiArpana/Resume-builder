@@ -1,12 +1,10 @@
 import { createSlice } from "@reduxjs/toolkit";
-import { error } from "console";
-import { act } from "react";
 
 export const authSlice = createSlice({
     name:'auth',
     initialState:{
         user:null,
-        loading:false,
+        loading:true,
         error:null
     },
     reducers:{

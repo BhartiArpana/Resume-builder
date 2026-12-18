@@ -16,3 +16,10 @@ export const register = async({name,email,password,mobile}:RegisterBody)=>{
        return response.data
 }
 
+export const getMe = async()=>{
+      const response = await api.get('/api/auth/me')
+      return response.data
+}
+
+
+

@@ -16,6 +16,7 @@ export interface IWorkExperience{
     startDate:string;
     endDate:string;
     position:string;
+    techStack:string
 }
 
 export interface IProject{
@@ -38,7 +39,7 @@ export interface IEducation{
 export interface IResume{
     _id:string;
     user_Id:Types.ObjectId;
-    title:string;
+    // title:string;
     summary:string;
     personalInfo:IpersonalInfo;
     workExperience?:IWorkExperience[];
@@ -48,4 +49,7 @@ export interface IResume{
     skills:string[];
     createdAt:Date;
     updateAt:Date;
+    languages?:string[];
+    achievements?:string[];
 }
+

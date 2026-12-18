@@ -1,10 +1,11 @@
 
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useDispatch, useSelector } from "react-redux";
 import { Eye, EyeOff, User, Mail, Phone, Lock, UserPlus } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 import { useAuth } from "@/features/authLayer/hook/useAuth";
 import type { RootState } from "@/lib/store/app.store";
@@ -14,9 +15,15 @@ import ErrorMessage from "@/components/Error/ErrorMessage";
 
 import { setError } from "@/features/authLayer/slice/auth.slice";
 
+
 export default function RegisterPage() {
   const dispatch = useDispatch();
   const { handleRegister } = useAuth();
+   const router = useRouter();
+
+   const user = useSelector(
+    (state: RootState) => state.auth.user
+  );
 
   const loading = useSelector(
     (state: RootState) => state.auth.loading
@@ -50,6 +57,12 @@ export default function RegisterPage() {
       [name]: "",
     }));
   };
+
+   useEffect(() => {
+      if (user) {
+        router.push("/");
+      }
+    }, [user, router]);
 
   const validateForm = () => {
     const newErrors: Record<string, string> = {};

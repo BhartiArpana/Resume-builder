@@ -3,7 +3,7 @@ import ResumeModel from "@/models/resume.model";
 import { ApiResponse } from "@/types/api.types";
 import { NextRequest, NextResponse } from "next/server";
 
-async function GET(req:NextRequest,{params}:{params:Promise<{resumeId:string}>}){
+export async function GET(req:NextRequest,{params}:{params:Promise<{resumeId:string}>}){
     try{
 
       const user = await getCurrentUser()
@@ -12,7 +12,7 @@ async function GET(req:NextRequest,{params}:{params:Promise<{resumeId:string}>})
 
       const resume = await ResumeModel.findOne({
         _id:resumeId,
-        user_Id:user._id
+        user_Id:user
       })
 
       if(!resume){
@@ -39,21 +39,22 @@ async function GET(req:NextRequest,{params}:{params:Promise<{resumeId:string}>})
     }
 }
 
-async function PATCH(req:NextRequest,{params}:{params:Promise<{resumeId:string}>}){
+export async function PATCH(req:NextRequest,{params}:{params:Promise<{resumeId:string}>}){
     try{
 
       const user = await getCurrentUser()
       const body = await req.json()
-
+    //  console.log("Received body:", body);
       const {resumeId} =await params
 
       const updatedResume = await ResumeModel.findOneAndUpdate({
-        _id:resumeId,
-        user_Id:user._id
+      _id:resumeId,
+      user_Id:user
       },{
         $set:body
       },{
         new:true,
+        
         runValidators:true
       })
 
@@ -80,3 +81,4 @@ async function PATCH(req:NextRequest,{params}:{params:Promise<{resumeId:string}>
         },{status:500})
     }
 }
+

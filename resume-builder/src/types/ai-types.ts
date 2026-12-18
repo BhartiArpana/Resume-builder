@@ -10,7 +10,6 @@ export interface GenerateSkillsBody {
 }
 
 export interface GenerateProjectDescriptionBody {
-  experienceLevel: string;
   jobTitle: string;
   techStack: string[];
   projectFeatures: string;

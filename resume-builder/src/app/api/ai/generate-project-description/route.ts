@@ -9,8 +9,8 @@ export async function POST(req: NextRequest) {
     await connectDb();
 
     const body: GenerateProjectDescriptionBody = await req.json();
-    const { experienceLevel, jobTitle, techStack, projectFeatures } = body;
-    if (!experienceLevel || !jobTitle || !techStack || !projectFeatures) {
+    const {jobTitle, techStack, projectFeatures } = body;
+    if (!jobTitle || !techStack || !projectFeatures) {
       return NextResponse.json<ApiResponse>(
         {
           success: false,
@@ -26,7 +26,6 @@ Write the project description section of a resume using ONLY the data given insi
 
 <project_data>
 Target Job Title: ${jobTitle}
-Experience Level: ${experienceLevel}
 Tech Stack: ${Array.isArray(techStack) ? techStack.join(", ") : techStack}
 Project Features: ${projectFeatures}
 </project_data>

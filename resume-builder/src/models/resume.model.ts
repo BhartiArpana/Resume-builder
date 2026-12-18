@@ -7,10 +7,10 @@ const resumeSchema = new mongoose.Schema<IResume>({
         ref:'User',
         required:true
       },
-      title:{
-        type:String,
-        default:''
-      },
+      // title:{
+      //   type:String,
+      //   default:''
+      // },
       summary:{
         type:String,
         default:''
@@ -34,7 +34,8 @@ const resumeSchema = new mongoose.Schema<IResume>({
                 description:String,
                 startDate:String,
                 endDate:String,
-                position:String
+                position:String,
+                techStack: String
             }
         ],default:[]
       },
@@ -69,9 +70,19 @@ const resumeSchema = new mongoose.Schema<IResume>({
         type:[String],
         default:[]
       },
+      achievements:{
+        type:[String],
+        default:[]
+      },
+      languages:{
+        type:[String],
+        default:[]
+      }
      
 
 },{timestamps:true})
 
-const ResumeModel = mongoose.model('Resume',resumeSchema)
+const ResumeModel =
+  mongoose.models.Resume ||
+  mongoose.model<IResume>("Resume", resumeSchema);
 export default ResumeModel
