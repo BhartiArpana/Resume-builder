@@ -32,6 +32,6 @@ export const improveContentApi  = async(body:GenerateContentBody)=>{
 }
 
 export const atsScoreApi = async(body:GenerateAtsScoreBody)=>{
-    const response = await api.post('/api/ai/improve-Content',body)
+    const response = await api.post('/api/ai/ats-score',body)
     return response.data
 }
